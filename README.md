@@ -1,102 +1,35 @@
 # TimeScope
 
-TimeScope is a real-time **countdown dashboard** designed to help users visualize how much time remains until important events.
+A countdown dashboard for deadlines and milestones. TimeScope puts the closest deadlines first and shows how far each event has progressed from creation to its due time.
 
-Instead of simply displaying calendar dates, TimeScope converts upcoming events into **live countdown cards** that update continuously. This makes deadlines and milestones easier to understand and prioritize.
+[Open TimeScope](https://timescope-jagratahuja.vercel.app/)
 
-The system transforms static dates into a **dynamic time awareness tool**.
+## What it does
 
-**Live Website:** [https://timescope-jagratahuja.vercel.app/](https://timescope-jagratahuja.vercel.app/)
+- Create up to ten named countdowns with a date, optional time and color.
+- See remaining time update every second and see when a deadline expires.
+- Rename, recolor or delete an event. An event's deadline is fixed after creation.
+- Restore countdowns after a reload in the same browser.
 
----
+## Implementation
 
-## Core Concept
+Next.js App Router and React render the dashboard with TypeScript and Tailwind CSS. [The event hook](hooks/use-events.ts) loads, sorts and saves events in browser storage. [The countdown hook](hooks/use-countdown.ts) updates each card once a second. [The time helpers](lib/timescope.ts) calculate expiry and the percentage elapsed between creation and the deadline.
 
-Most calendars display **dates**, but they do not clearly communicate how much time remains until an event. TimeScope solves this by presenting events in a highly granular format:
+## Run locally
 
-* **3 Days**
-* **14 Hours**
-* **22 Minutes**
-* **10 Seconds Remaining**
+Use Node.js 20.9 or later and pnpm. Run these commands from the repository root.
 
-By continuously updating countdown timers, the application helps users stay aware of upcoming deadlines and milestones.
+```bash
+pnpm install --frozen-lockfile
+pnpm dev
+```
 
----
+Open `http://localhost:3000`. Create a countdown with **New Countdown**. If you omit the time, the app uses 23:59:59 on the chosen date in your browser's local time zone. Run `pnpm build` for a production build.
 
-## Features
+## Status and limitations
 
-TimeScope Version 1 includes:
+The current version is a working personal dashboard. Events belong to one browser profile and are removed when its site data is cleared. The app has no account sync or notifications. Editable deadlines and import/export would be useful extensions.
 
-* **Event Creation:** Easily add new milestones.
-* **Live Countdown Timers:** Updates every single second.
-* **Event Cards Dashboard:** A centralized view of all trackers.
-* **Time Progress Visualization:** See time as a percentage.
-* **Urgency Color Indicators:** Visual cues based on remaining time.
-* **Persistent Storage:** Data is saved using browser `localStorage`.
-* **Event Management:** Quick deletion of completed tasks.
+## Author and license
 
----
-
-## Dashboard Overview
-
-The main interface displays events as **countdown cards**. Events are automatically sorted by **closest deadline first** to ensure the most urgent tasks are always at the top.
-
-### Example Card:
-> **Chemistry Exam** > 3 Days 12 Hours Remaining  
-> `[████████░░░░░░░░░░░░] 40%`
-
----
-
-## Time Progress Visualization
-
-Each event includes a **progress bar** showing how much time has passed since the event was created. The system calculates:
-1.  Total time until the deadline.
-2.  Time already passed.
-3.  Time remaining.
-
-This turns abstract dates into a **visual progress indicator**, making deadlines easier to digest at a glance.
-
----
-
-## Urgency Indicators
-
-TimeScope visually highlights approaching deadlines using color-coded urgency levels:
-
-| Time Remaining | Indicator Color |
-| :--- | :--- |
-| **More than 7 days** | Blue |
-| **3–7 days** | Orange |
-| **Less than 24 hours** | Red |
-
----
-
-## Technology Stack
-
-TimeScope is built using modern web technologies:
-
-* **Frontend:** React / Next.js
-* **Storage:** Browser `localStorage`
-* **Deployment:** Vercel
-
----
-
-## Future Development
-
-Planned improvements for future versions include:
-* **Event Categories:** Grouping by school, personal, or work.
-* **User Authentication:** Secure accounts for cross-device access.
-* **Cloud Synchronization:** Syncing data across all platforms.
-* **Event Editing:** Modify existing countdowns without deleting.
-* **Mobile-Optimized Layouts:** Enhanced responsiveness for smaller screens.
-
----
-
-## License
-
-This project is licensed under the **MIT License**.
-
----
-
-## Author
-
-**Jagrat Ahuja**
+Jagrat Ahuja. The UI uses third-party component primitives and Lucide icons. [MIT license](LICENSE).
