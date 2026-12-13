@@ -8,7 +8,7 @@ A countdown dashboard for deadlines and milestones. TimeScope puts the closest d
 
 - Create up to ten named countdowns with a date, optional time and color.
 - See remaining time update every second and see when a deadline expires.
-- Rename, recolor or delete an event. An event's deadline is fixed after creation.
+- Rename or recolor an event before it expires. You can delete an event at any time. An event's deadline is fixed after creation.
 - Restore countdowns after a reload in the same browser.
 
 ## Implementation
@@ -24,7 +24,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open `http://localhost:3000`. Create a countdown with **New Countdown**. If you omit the time, the app uses 23:59:59 on the chosen date in your browser's local time zone. Run `pnpm build` for a production build.
+Open `http://localhost:3000`. Choose **Add Event** or, on an empty dashboard, **Add Your First Event**. If you omit the time, the app uses 23:59:59 on the chosen date in your browser's local time zone. Run `pnpm build` for a production build.
 
 ## Status and limitations
 
